@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>英語表現トレーナー</title>
+    <style>
+      :root {
+        --bg: #f6efe6;
+        --bg-accent: #ffe1c7;
+        --surface: rgba(255, 252, 248, 0.9);
+        --surface-strong: #fff8f1;
+        --surface-soft: #fff0df;
+        --text: #20150e;
+        --muted: #766354;
+        --line: rgba(151, 91, 49, 0.18);
+        --accent: #d9652c;
+        --accent-strong: #ba4c16;
+        --danger: #c64646;
+        --success: #1f8a5b;
+        --shadow: 0 22px 44px rgba(88, 42, 16, 0.12);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+        --bottom-nav-h: 82px;
+        --action-bar-h: 104px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Meiryo", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 221, 192, 0.8), transparent 32%),
+          radial-gradient(circle at top right, rgba(238, 127, 63, 0.14), transparent 28%),
+          linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 28%, #f8f4ef 100%);
+        color: var(--text);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .app {
+        max-width: 820px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 24px 16px calc(var(--bottom-nav-h) + 30px);
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--accent-strong);
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(217, 101, 44, 0.16);
+        margin-bottom: 12px;
+      }
+
+      .app-title {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+
+      .subtle {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .card {
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-banner {
+        position: relative;
+        overflow: hidden;
+        padding: 24px;
+      }
+
+      .hero-banner::after {
+        content: "";
+        position: absolute;
+        inset: auto -60px -60px auto;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(217, 101, 44, 0.18), transparent 68%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .primary-btn,
+      .secondary-btn,
+      .ghost-btn,
+      .grade-btn,
+      .audio-btn,
+      .tiny-btn {
+        min-height: 48px;
+        border-radius: 15px;
+        padding: 0 16px;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          opacity 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .primary-btn:active,
+      .secondary-btn:active,
+      .ghost-btn:active,
+      .grade-btn:active,
+      .audio-btn:active,
+      .tiny-btn:active {
+        transform: scale(0.98);
+      }
+
+      .primary-btn {
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ee7a3c, #d35d24);
+        box-shadow: 0 14px 24px rgba(217, 101, 44, 0.22);
+      }
+
+      .primary-btn:hover {
+        background: linear-gradient(135deg, #e66c30, #c9521b);
+      }
+
+      .secondary-btn {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--accent-strong);
+        border: 1px solid rgba(217, 101, 44, 0.18);
+        font-weight: 800;
+      }
+
+      .ghost-btn {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+
+      .tiny-btn {
+        min-height: 36px;
+        padding: 0 12px;
+        background: rgba(255, 255, 255, 0.88);
+        color: var(--text);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .tiny-btn.active {
+        background: var(--surface-soft);
+        color: var(--accent-strong);
+        border-color: rgba(217, 101, 44, 0.3);
+      }
+
+      .wide-btn {
+        width: 100%;
+      }
+
+      .mode-buttons {
+        display: grid;
+        gap: 10px;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .recent-list,
+      .list-results {
+        display: grid;
+        gap: 10px;
+      }
+
+      .mini-item {
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        background: var(--surface-soft);
+        border: 1px solid rgba(217, 101, 44, 0.12);
+      }
+
+      .screen-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .screen-title {
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .progress-meta {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .progress-wrap {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(217, 101, 44, 0.14);
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ef7d3d, #cc5923);
+        width: 0%;
+        transition: width 0.24s ease;
+      }
+
+      .question-card {
+        position: relative;
+        min-height: 320px;
+        display: grid;
+        gap: 16px;
+        padding-bottom: calc(var(--action-bar-h) + 10px);
+      }
+
+      .prompt-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .prompt-text {
+        font-size: clamp(26px, 4vw, 34px);
+        line-height: 1.45;
+        font-weight: 800;
+        word-break: break-word;
+      }
+
+      .example-text,
+      .answer-text,
+      .detail-text {
+        font-size: 17px;
+        line-height: 1.7;
+        white-space: pre-line;
+      }
+
+      .muted-panel {
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 14px;
+      }
+
+      .audio-btn {
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(217, 101, 44, 0.16);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 18px rgba(131, 70, 33, 0.08);
+      }
+
+      .study-audio-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+      }
+
+      .input-wrap {
+        display: grid;
+        gap: 8px;
+      }
+
+      textarea.answer-input,
+      input.answer-input,
+      input.search-input,
+      select.answer-input {
+        width: 100%;
+        border: 1px solid rgba(217, 101, 44, 0.18);
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        color: var(--text);
+      }
+
+      textarea.answer-input {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      .result-area {
+        display: none;
+        gap: 12px;
+      }
+
+      .result-area.visible {
+        display: grid;
+      }
+
+      .result-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 800;
+        width: fit-content;
+      }
+
+      .result-pill.correct {
+        background: rgba(31, 138, 91, 0.12);
+        color: var(--success);
+      }
+
+      .result-pill.incorrect {
+        background: rgba(198, 70, 70, 0.12);
+        color: var(--danger);
+      }
+
+      .answer-block {
+        display: grid;
+        gap: 6px;
+      }
+
+      .answer-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .action-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 12px 18px 18px;
+        background: linear-gradient(to top, rgba(255, 251, 245, 1) 72%, rgba(255, 251, 245, 0));
+        border-bottom-left-radius: var(--radius-xl);
+        border-bottom-right-radius: var(--radius-xl);
+      }
+
+      .grade-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .grade-btn {
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        padding: 8px 10px;
+        font-weight: 900;
+        color: #fff;
+      }
+
+      .grade-time {
+        font-size: 11px;
+        font-weight: 700;
+        opacity: 0.84;
+      }
+
+      .grade-label {
+        font-size: 15px;
+      }
+
+      .grade-btn.again {
+        background: linear-gradient(135deg, #de6666, #c53e3e);
+      }
+
+      .grade-btn.hard {
+        background: linear-gradient(135deg, #e38a4a, #c96a2e);
+      }
+
+      .grade-btn.good {
+        background: linear-gradient(135deg, #ef7d3d, #d25a23);
+      }
+
+      .grade-btn.easy {
+        background: linear-gradient(135deg, #33a56f, #1d8556);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .list-toolbar {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .entry-card {
+        display: grid;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .entry-top {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+      }
+
+      .entry-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .entry-main {
+        display: grid;
+        gap: 4px;
+      }
+
+      .entry-jp {
+        font-size: 22px;
+        line-height: 1.6;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .entry-en {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .list-answer {
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.55;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        border: 1px solid rgba(217, 101, 44, 0.16);
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .empty-state {
+        text-align: center;
+        color: var(--muted);
+        padding: 24px 16px;
+      }
+
+      .hint {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        width: 100%;
+        max-width: 820px;
+        background: rgba(255, 250, 244, 0.92);
+        backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(217, 101, 44, 0.16);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 10px 12px calc(env(safe-area-inset-bottom, 0px) + 10px);
+        gap: 8px;
+      }
+
+      .nav-btn {
+        min-height: 56px;
+        border-radius: 16px;
+        background: transparent;
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .nav-btn.active {
+        background: rgba(255, 236, 220, 0.95);
+        color: var(--accent-strong);
+      }
+
+      .nav-icon {
+        font-size: 18px;
+      }
+
+      .footer-space {
+        height: 12px;
+      }
+
+      @media (min-width: 700px) {
+        .hero-grid {
+          grid-template-columns: 1.25fr 0.95fr;
+          align-items: start;
+        }
+
+        .mode-buttons {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <section id="screen-home" class="screen active">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">RED PHRASE DRILL</div>
+            <div class="app-title">英語表現トレーナー</div>
+          </div>
+        </div>
+
+        <div class="hero stack">
+          <div class="card stack">
+            <div>
+              <div class="screen-title">学習を始める</div>
+              <div class="subtle">日本語から英文を作る練習と、語句を思い出す穴埋め練習を切り替えられます。</div>
+            </div>
+            <div class="mode-buttons">
+              <button id="start-writing" class="primary-btn wide-btn">日本語 → 英作文</button>
+              <button id="start-cloze" class="secondary-btn wide-btn">穴埋め</button>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="screen-title">最近まちがえた表現</div>
+            <div id="recent-mistakes" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-study" class="screen">
+        <div class="screen-title-row">
+          <div>
+            <div id="study-title" class="screen-title">英作文</div>
+            <div class="subtle">答えを見たあとで、覚え具合を 3 段階で記録します。</div>
+          </div>
+          <div id="study-count" class="progress-meta">0 / 0</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="card question-card">
+          <button id="play-audio-study" class="audio-btn study-audio-btn" aria-label="音声を再生">🔊</button>
+
+          <div class="stack">
+            <div class="prompt-label" id="prompt-label">日本語</div>
+            <div id="prompt-text" class="prompt-text">問題がここに表示されます。</div>
+
+            <div class="input-wrap">
+              <label for="answer-input" class="field-label">あなたの答え</label>
+              <textarea id="answer-input" class="answer-input" placeholder="ここに入力"></textarea>
+              <div class="hint">入力はせずに口頭で答えを言った後、「答えを見る」を押してもOKです。</div>
+            </div>
+
+            <div id="result-area" class="result-area">
+              <div id="result-pill" class="result-pill incorrect">チェック結果</div>
+
+              <div class="answer-block">
+                <div class="answer-label">あなたの回答</div>
+                <div id="your-answer" class="detail-text">-</div>
+              </div>
+
+              <div class="answer-block">
+                <div class="answer-label">正解</div>
+                <div id="correct-answer" class="answer-text">-</div>
+              </div>
+
+              <div class="answer-block muted-panel">
+                <div class="answer-label">意味 / メモ</div>
+                <div id="example-answer" class="example-text">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="check-answer-btn" class="primary-btn wide-btn">答えを見る</button>
+            <div id="grade-actions" class="grade-grid hidden">
+              <button data-grade="again" class="grade-btn again"><span class="grade-time">1秒後</span><span class="grade-label">Again</span></button>
+              <button data-grade="hard" class="grade-btn hard"><span class="grade-time">-</span><span class="grade-label">Hard</span></button>
+              <button data-grade="good" class="grade-btn good"><span class="grade-time">-</span><span class="grade-label">Normal</span></button>
+              <button data-grade="easy" class="grade-btn easy"><span class="grade-time">-</span><span class="grade-label">Easy</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-list" class="screen">
+        <div class="screen-title-row">
+          <div>
+            <div class="screen-title">一覧</div>
+            <div class="subtle">検索、復習状況の確認、音声再生ができます。</div>
+          </div>
+        </div>
+
+        <div class="list-toolbar card">
+          <input id="search-input" class="search-input" type="text" placeholder="日本語・英語・表現で検索" />
+        </div>
+
+        <div id="list-results" class="list-results"></div>
+      </section>
+
+      <div class="footer-space"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="home">
+        <span class="nav-icon">🏠</span>
+        <span>ホーム</span>
+      </button>
+      <button class="nav-btn" data-screen="list">
+        <span class="nav-icon">📚</span>
+        <span>一覧</span>
+      </button>
+    </nav>
+
+    <script>
+      const STORAGE_KEY = "phrase-trainer-v2";
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const SECOND_MS = 1000;
+      const MINUTE_MS = 60 * SECOND_MS;
+      const DAILY_LIMIT = 10;
+      const AUDIO_BASE_PATH = "Audio";
+      const ANKI_DEFAULTS = {
+        startingEase: 2.5,
+        easyBonus: 1.3,
+        hardInterval: 1.2,
+        graduatingIntervalDays: 1,
+        easyIntervalDays: 4,
+        learningStepsMs: [1 * MINUTE_MS, 10 * MINUTE_MS],
+        relearningStepsMs: [10 * MINUTE_MS],
+        againDelayMs: 1 * SECOND_MS,
+        maxIntervalDays: 36500
+      };
+
+      const cards = [
+        {
+          id: "presentation",
+          jp: "彼女がプレゼンテーションを行います。",
+          en: "She will give a presentation.",
+          phrase: "give a presentation",
+          noun: "presentation",
+          verb: "give",
+          cloze: "She will give a (          ).",
+          note: "give a presentation をまとまりで覚える。",
+          audioSentence: "She will give a presentation. .mp3"
+        },
+        {
+          id: "session",
+          jp: "彼がセッションを指導します。",
+          en: "He will lead a session.",
+          phrase: "lead a session",
+          noun: "session",
+          verb: "lead",
+          cloze: "He will lead a (          ).",
+          note: "lead a session で『セッションを進行・指導する』。",
+          audioSentence: "He will lead a session. .mp3"
+        },
+        {
+          id: "break",
+          jp: "その後、休憩を取ることができます。",
+          en: "After that, you can take a break.",
+          phrase: "take a break",
+          noun: "break",
+          verb: "take",
+          cloze: "After that, you can take a (          ).",
+          note: "break は『休憩』。この教材では take a break を主表現として扱う。",
+          audioSentence: "After that, you can take a break. .mp3"
+        },
+        {
+          id: "description",
+          jp: "彼が新しいビルの説明をします。",
+          en: "He will give a description of the new building.",
+          phrase: "give a description",
+          noun: "description",
+          verb: "give",
+          cloze: "He will give a (          ) of the new building.",
+          note: "description のあとに of ... を続けると説明対象を自然につなげられる。",
+          audioSentence: "He will give a description of the new building. .mp3"
+        },
+        {
+          id: "opening-remarks",
+          jp: "開会のあいさつはスミス氏が述べます。",
+          en: "The opening remarks will be given by Ms. Smith.",
+          phrase: "opening remarks",
+          noun: "remarks",
+          verb: "give",
+          cloze: "The opening (          ) will be given by Ms. Smith.",
+          note: "opening remarks で『開会のあいさつ』。closing remarks にも応用できる。",
+          audioSentence: "The opening remarks will be given by Ms. Smith. .mp3"
+        },
+        {
+          id: "qa",
+          jp: "Q&Aセッションを行います。",
+          en: "We will hold a Q&A session.",
+          phrase: "hold a Q&A session",
+          noun: "Q&A session",
+          verb: "hold",
+          cloze: "We will hold a (          ).",
+          note: "hold a Q&A session で『Q&Aセッションを行う』。",
+          audioSentence: "We will hold a Q&A session. .mp3"
+        },
+        {
+          id: "tour",
+          jp: "彼が工場ツアーをご案内します。",
+          en: "He will give you a factory tour.",
+          phrase: "give you a factory tour",
+          noun: "factory tour",
+          verb: "give",
+          cloze: "He will give you a factory (          ).",
+          note: "factory tour は『工場見学』。give you a ... まで一緒に固めると使いやすい。",
+          audioSentence: "He will give you a factory tour. .mp3"
+        }
+      ];
+
+      function makeDefaultProgress(cardId) {
+        return {
+          id: cardId,
+          ease: ANKI_DEFAULTS.startingEase,
+          interval: 0,
+          repetitions: 0,
+          dueAt: null,
+          lastResult: null,
+          lastReviewedAt: null,
+          lapses: 0,
+          phase: "new",
+          stepIndex: -1
+        };
+      }
+
+      const state = {
+        screen: "home",
+        mode: "writing",
+        progress: loadProgress(),
+        studyQueue: [],
+        studyIndex: 0,
+        studyAnswered: false,
+        activeCard: null,
+        searchText: "",
+        audio: new Audio(),
+        retryTimerId: null
+      };
+
+      const els = {
+        screens: {
+          home: document.getElementById("screen-home"),
+          study: document.getElementById("screen-study"),
+          list: document.getElementById("screen-list")
+        },
+        navButtons: Array.from(document.querySelectorAll(".nav-btn")),
+        recentMistakes: document.getElementById("recent-mistakes"),
+        startWriting: document.getElementById("start-writing"),
+        startCloze: document.getElementById("start-cloze"),
+        studyTitle: document.getElementById("study-title"),
+        studyCount: document.getElementById("study-count"),
+        progressBarFill: document.getElementById("progress-bar-fill"),
+        promptLabel: document.getElementById("prompt-label"),
+        promptText: document.getElementById("prompt-text"),
+        answerInput: document.getElementById("answer-input"),
+        resultArea: document.getElementById("result-area"),
+        resultPill: document.getElementById("result-pill"),
+        yourAnswer: document.getElementById("your-answer"),
+        correctAnswer: document.getElementById("correct-answer"),
+        exampleAnswer: document.getElementById("example-answer"),
+        checkAnswerBtn: document.getElementById("check-answer-btn"),
+        gradeActions: document.getElementById("grade-actions"),
+        gradeButtons: Array.from(document.querySelectorAll(".grade-btn")),
+        playAudioStudy: document.getElementById("play-audio-study"),
+        searchInput: document.getElementById("search-input"),
+        listResults: document.getElementById("list-results")
+      };
+
+      function cloneProgressTemplate() {
+        return Object.fromEntries(cards.map((card) => [card.id, makeDefaultProgress(card.id)]));
+      }
+
+      function normalizeProgress(cardId, progress = {}) {
+        const base = makeDefaultProgress(cardId);
+        const merged = { ...base, ...progress };
+
+        if (!progress.phase) {
+          merged.phase = progress.repetitions > 0 ? "review" : "new";
+        }
+
+        if (merged.phase === "new") {
+          merged.stepIndex = -1;
+          if (merged.repetitions === 0) {
+            merged.dueAt = null;
+          }
+        } else if ((merged.phase === "learning" || merged.phase === "relearning") && !Number.isInteger(merged.stepIndex)) {
+          merged.stepIndex = 0;
+        } else if (merged.phase === "review") {
+          merged.stepIndex = null;
+        }
+
+        merged.ease = Number.isFinite(Number(merged.ease)) ? Number(merged.ease) : ANKI_DEFAULTS.startingEase;
+        merged.interval = Number.isFinite(Number(merged.interval)) ? Number(merged.interval) : 0;
+        merged.repetitions = Number.isFinite(Number(merged.repetitions)) ? Number(merged.repetitions) : 0;
+        merged.lapses = Number.isFinite(Number(merged.lapses)) ? Number(merged.lapses) : 0;
+
+        return merged;
+      }
+
+      function loadProgress() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneProgressTemplate();
+        try {
+          const parsed = JSON.parse(raw);
+          return Object.fromEntries(
+            cards.map((card) => [card.id, normalizeProgress(card.id, parsed[card.id])])
+          );
+        } catch {
+          return cloneProgressTemplate();
+        }
+      }
+
+      function saveProgress() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      }
+
+      function now() {
+        return Date.now();
+      }
+
+      function clearRetryTimer() {
+        if (state.retryTimerId === null) return;
+        window.clearTimeout(state.retryTimerId);
+        state.retryTimerId = null;
+      }
+
+      function formatDelay(ms) {
+        const hourMs = 60 * MINUTE_MS;
+        if (ms < MINUTE_MS) {
+          return `${Math.max(1, Math.round(ms / SECOND_MS))}秒後`;
+        }
+        if (ms < hourMs) {
+          return `${Math.max(1, Math.round(ms / MINUTE_MS))}分後`;
+        }
+        if (ms < DAY_MS) {
+          return `${Math.max(1, Math.round(ms / hourMs))}時間後`;
+        }
+        return `${Math.max(1, Math.round(ms / DAY_MS))}日後`;
+      }
+
+      function clampIntervalDays(days) {
+        return Math.max(1, Math.min(ANKI_DEFAULTS.maxIntervalDays, Math.round(days)));
+      }
+
+      function getProgressPhase(progress) {
+        if (progress.phase) return progress.phase;
+        return progress.repetitions > 0 ? "review" : "new";
+      }
+
+      function getDisplayedStepIndex(progress) {
+        const phase = getProgressPhase(progress);
+        if (phase === "new") return 0;
+        if (phase === "learning" || phase === "relearning") return Math.max(0, progress.stepIndex || 0);
+        return null;
+      }
+
+      function getHardLearningDelayMs(stepIndex, steps) {
+        if (steps.length === 1) {
+          return Math.round(steps[0] * 1.5);
+        }
+        if (stepIndex <= 0) {
+          return Math.round((steps[0] + steps[1]) / 2);
+        }
+        return steps[Math.min(stepIndex, steps.length - 1)];
+      }
+
+      function buildReviewProgress(progress, intervalDays, ease) {
+        return {
+          ...progress,
+          phase: "review",
+          stepIndex: null,
+          interval: clampIntervalDays(intervalDays),
+          ease,
+          repetitions: progress.repetitions + 1
+        };
+      }
+
+      function getScheduleOutcome(progress, grade) {
+        const current = normalizeProgress(progress.id, progress);
+        const next = { ...current };
+        const phase = getProgressPhase(current);
+        let delayMs = ANKI_DEFAULTS.againDelayMs;
+
+        if (phase === "new" || phase === "learning") {
+          const stepIndex = getDisplayedStepIndex(current);
+          const steps = ANKI_DEFAULTS.learningStepsMs;
+          const lastStepIndex = steps.length - 1;
+
+          if (grade === "again") {
+            next.phase = "learning";
+            next.stepIndex = 0;
+            next.dueAt = now() + ANKI_DEFAULTS.againDelayMs;
+            return { next, delayMs };
+          }
+
+          if (grade === "hard") {
+            delayMs = getHardLearningDelayMs(stepIndex, steps);
+            next.phase = "learning";
+            next.stepIndex = Math.min(stepIndex, lastStepIndex);
+            next.dueAt = now() + delayMs;
+            return { next, delayMs };
+          }
+
+          if (grade === "good") {
+            if (stepIndex < lastStepIndex) {
+              delayMs = steps[stepIndex + 1];
+              next.phase = "learning";
+              next.stepIndex = stepIndex + 1;
+              next.dueAt = now() + delayMs;
+              return { next, delayMs };
+            }
+
+            const graduated = buildReviewProgress(current, ANKI_DEFAULTS.graduatingIntervalDays, current.ease);
+            delayMs = graduated.interval * DAY_MS;
+            graduated.dueAt = now() + delayMs;
+            return { next: graduated, delayMs };
+          }
+
+          const easyProgress = buildReviewProgress(
+            current,
+            ANKI_DEFAULTS.easyIntervalDays,
+            Math.min(3.5, current.ease + 0.15)
+          );
+          delayMs = easyProgress.interval * DAY_MS;
+          easyProgress.dueAt = now() + delayMs;
+          return { next: easyProgress, delayMs };
+        }
+
+        if (phase === "relearning") {
+          const stepIndex = getDisplayedStepIndex(current);
+          const steps = ANKI_DEFAULTS.relearningStepsMs;
+          const lastStepIndex = steps.length - 1;
+
+          if (grade === "again") {
+            next.phase = "relearning";
+            next.stepIndex = 0;
+            next.dueAt = now() + ANKI_DEFAULTS.againDelayMs;
+            return { next, delayMs };
+          }
+
+          if (grade === "hard") {
+            delayMs = getHardLearningDelayMs(stepIndex, steps);
+            next.phase = "relearning";
+            next.stepIndex = Math.min(stepIndex, lastStepIndex);
+            next.dueAt = now() + delayMs;
+            return { next, delayMs };
+          }
+
+          if (grade === "good") {
+            if (stepIndex < lastStepIndex) {
+              delayMs = steps[stepIndex + 1];
+              next.phase = "relearning";
+              next.stepIndex = stepIndex + 1;
+              next.dueAt = now() + delayMs;
+              return { next, delayMs };
+            }
+
+            const recovered = buildReviewProgress(current, ANKI_DEFAULTS.graduatingIntervalDays, current.ease);
+            delayMs = recovered.interval * DAY_MS;
+            recovered.dueAt = now() + delayMs;
+            return { next: recovered, delayMs };
+          }
+
+          const easyRecovery = buildReviewProgress(
+            current,
+            ANKI_DEFAULTS.easyIntervalDays,
+            Math.min(3.5, current.ease + 0.15)
+          );
+          delayMs = easyRecovery.interval * DAY_MS;
+          easyRecovery.dueAt = now() + delayMs;
+          return { next: easyRecovery, delayMs };
+        }
+
+        const currentInterval = clampIntervalDays(Math.max(1, current.interval || 1));
+
+        if (grade === "again") {
+          next.phase = "relearning";
+          next.stepIndex = 0;
+          next.interval = 0;
+          next.ease = Math.max(1.3, current.ease - 0.2);
+          next.lapses = current.lapses + 1;
+          next.dueAt = now() + ANKI_DEFAULTS.againDelayMs;
+          return { next, delayMs };
+        }
+
+        if (grade === "hard") {
+          const intervalDays = clampIntervalDays(Math.max(currentInterval + 1, currentInterval * ANKI_DEFAULTS.hardInterval));
+          const hardProgress = buildReviewProgress(current, intervalDays, Math.max(1.3, current.ease - 0.15));
+          delayMs = hardProgress.interval * DAY_MS;
+          hardProgress.dueAt = now() + delayMs;
+          return { next: hardProgress, delayMs };
+        }
+
+        if (grade === "good") {
+          const intervalDays = clampIntervalDays(Math.max(currentInterval + 1, currentInterval * current.ease));
+          const goodProgress = buildReviewProgress(current, intervalDays, current.ease);
+          delayMs = goodProgress.interval * DAY_MS;
+          goodProgress.dueAt = now() + delayMs;
+          return { next: goodProgress, delayMs };
+        }
+
+        const intervalDays = clampIntervalDays(
+          Math.max(currentInterval + 1, currentInterval * current.ease * ANKI_DEFAULTS.easyBonus)
+        );
+        const easyProgress = buildReviewProgress(current, intervalDays, Math.min(3.5, current.ease + 0.15));
+        delayMs = easyProgress.interval * DAY_MS;
+        easyProgress.dueAt = now() + delayMs;
+        return { next: easyProgress, delayMs };
+      }
+
+      function normalizeText(text) {
+        return String(text || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/[.?!,]/g, "")
+          .replace(/\s+/g, " ");
+      }
+
+      function isCorrect(input, answer) {
+        return normalizeText(input) === normalizeText(answer);
+      }
+
+      function getCardProgress(cardId) {
+        return normalizeProgress(cardId, state.progress[cardId]);
+      }
+
+      function isDue(progress) {
+        return getProgressPhase(progress) !== "new" && progress.dueAt !== null && progress.dueAt <= now();
+      }
+
+      function getDueCards() {
+        return cards.filter((card) => isDue(getCardProgress(card.id)));
+      }
+
+      function getNewCards() {
+        return cards.filter((card) => getProgressPhase(getCardProgress(card.id)) === "new");
+      }
+
+      function getHardCards() {
+        return cards.filter((card) => getCardProgress(card.id).lapses >= 2);
+      }
+
+      function getLearnedCards() {
+        return cards.filter((card) => getProgressPhase(getCardProgress(card.id)) !== "new");
+      }
+
+      function getRecentMistakes() {
+        return cards
+          .filter((card) => getCardProgress(card.id).lastResult === "again")
+          .sort((a, b) => (getCardProgress(b.id).lastReviewedAt || 0) - (getCardProgress(a.id).lastReviewedAt || 0))
+          .slice(0, 4);
+      }
+
+      function getStatusLabel(card) {
+        const progress = getCardProgress(card.id);
+        if (getProgressPhase(progress) === "new") return "未学習";
+        if (isDue(progress)) return "復習待ち";
+        if (progress.lapses >= 2) return "苦手";
+        return "学習中";
+      }
+
+      function formatNextReview(progress) {
+        const target = progress.dueAt || progress.lastReviewedAt;
+        if (!target) return null;
+        if (target > now() && target - now() < DAY_MS) {
+          return formatDelay(target - now());
+        }
+        const date = new Date(target);
+        return `${date.getMonth() + 1}/${date.getDate()}`;
+      }
+
+      function getStatusBadges(card) {
+        const progress = getCardProgress(card.id);
+        const badges = [getStatusLabel(card)];
+        const nextReview = formatNextReview(progress);
+        if (nextReview) badges.push(`次回: ${nextReview}`);
+        if (progress.repetitions > 0) badges.push(`連続 ${progress.repetitions}`);
+        return badges;
+      }
+
+      function renderGradeButtons(cardId) {
+        const progress = getCardProgress(cardId);
+        const labels = {
+          again: "Again",
+          hard: "Hard",
+          good: "Normal",
+          easy: "Easy"
+        };
+
+        els.gradeButtons.forEach((button) => {
+          const grade = button.dataset.grade;
+          const { delayMs } = getScheduleOutcome(progress, grade);
+          button.querySelector(".grade-time").textContent = formatDelay(delayMs);
+          button.querySelector(".grade-label").textContent = labels[grade];
+        });
+      }
+
+      function scheduleCard(cardId, grade) {
+        const prev = getCardProgress(cardId);
+        const { next } = getScheduleOutcome(prev, grade);
+        next.lastResult = grade;
+        next.lastReviewedAt = now();
+        state.progress[cardId] = next;
+        saveProgress();
+      }
+
+      function buildStudyQueue(mode) {
+        clearRetryTimer();
+        const due = getDueCards().sort((a, b) => getCardProgress(a.id).dueAt - getCardProgress(b.id).dueAt);
+        const unseen = getNewCards().filter((card) => !due.some((d) => d.id === card.id));
+        const merged = [...due, ...unseen].slice(0, DAILY_LIMIT);
+
+        state.mode = mode;
+        state.studyQueue = merged;
+        state.studyIndex = 0;
+        state.studyAnswered = false;
+      }
+
+      function renderHome() {
+        const recent = getRecentMistakes();
+        els.recentMistakes.innerHTML = "";
+
+        if (!recent.length) {
+          els.recentMistakes.innerHTML = '<div class="empty-state">まだミス履歴はありません。</div>';
+          return;
+        }
+
+        recent.forEach((card) => {
+          const div = document.createElement("div");
+          div.className = "mini-item";
+          div.innerHTML = `
+            <div class="entry-en">${escapeHtml(card.phrase)}</div>
+            <div class="entry-jp">${escapeHtml(card.jp)}</div>
+          `;
+          els.recentMistakes.appendChild(div);
+        });
+      }
+
+      function renderStudy() {
+        clearRetryTimer();
+        const queue = state.studyQueue;
+        const total = queue.length;
+
+        els.studyTitle.textContent = state.mode === "writing" ? "英作文" : "穴埋め";
+        els.promptLabel.textContent = state.mode === "writing" ? "日本語" : "穴埋め";
+        els.studyCount.textContent = total ? `${state.studyIndex + 1} / ${total}` : "0 / 0";
+        els.progressBarFill.style.width = total ? `${(state.studyIndex / total) * 100}%` : "0%";
+
+        if (!total) {
+          state.activeCard = null;
+          els.promptText.textContent = "全て学習完了です！もう一度やり直したい時は、一覧モードをご活用ください。";
+          els.answerInput.value = "";
+          els.answerInput.classList.add("hidden");
+          els.checkAnswerBtn.classList.add("hidden");
+          els.gradeActions.classList.add("hidden");
+          els.resultArea.classList.remove("visible");
+          return;
+        }
+
+        const card = queue[state.studyIndex];
+        state.activeCard = card;
+        renderGradeButtons(card.id);
+
+        els.answerInput.classList.remove("hidden");
+        els.checkAnswerBtn.classList.remove("hidden");
+        els.resultArea.classList.remove("visible");
+        els.gradeActions.classList.add("hidden");
+        els.answerInput.value = "";
+
+        if (state.mode === "writing") {
+          els.promptText.textContent = card.jp;
+          els.answerInput.placeholder = "英文を入力";
+        } else {
+          els.promptText.textContent = card.cloze;
+          els.answerInput.placeholder = "空欄に入る語を入力";
+        }
+
+        state.studyAnswered = false;
+      }
+
+      function showAnswer() {
+        if (!state.activeCard || state.studyAnswered) return;
+
+        const card = state.activeCard;
+        const userInput = els.answerInput.value.trim();
+        const expected = state.mode === "writing" ? card.en : card.noun;
+        const correct = isCorrect(userInput, expected);
+
+        els.resultArea.classList.add("visible");
+        els.resultPill.className = `result-pill ${correct ? "correct" : "incorrect"}`;
+        els.resultPill.textContent = correct ? "ぴったりです" : "答えを確認しましょう";
+        els.yourAnswer.textContent = userInput || "（未入力）";
+        els.correctAnswer.textContent = state.mode === "writing" ? card.en : `${card.noun} ／ ${card.en}`;
+        els.exampleAnswer.textContent = `${card.jp}\n${card.note}`;
+        playAudioForCard(card, "sentence");
+
+        els.checkAnswerBtn.classList.add("hidden");
+        els.gradeActions.classList.remove("hidden");
+        state.studyAnswered = true;
+        els.progressBarFill.style.width = `${((state.studyIndex + 1) / state.studyQueue.length) * 100}%`;
+      }
+
+      function nextAfterGrade(grade) {
+        if (!state.activeCard) return;
+        scheduleCard(state.activeCard.id, grade);
+
+        if (grade === "again") {
+          els.gradeActions.classList.add("hidden");
+          els.resultArea.classList.remove("visible");
+          els.answerInput.classList.add("hidden");
+          els.checkAnswerBtn.classList.add("hidden");
+          els.promptText.textContent = "1秒後に同じ問題をもう一度出します…";
+          state.retryTimerId = window.setTimeout(() => {
+            state.retryTimerId = null;
+            renderHome();
+            renderStudy();
+          }, ANKI_DEFAULTS.againDelayMs);
+          return;
+        }
+
+        state.studyIndex += 1;
+        if (state.studyIndex >= state.studyQueue.length) {
+          renderHome();
+          openScreen("home");
+          return;
+        }
+
+        renderHome();
+        renderStudy();
+      }
+
+      function renderList() {
+        const keyword = state.searchText.trim().toLowerCase();
+        const items = cards.filter((card) => {
+          return !keyword || `${card.jp} ${card.en} ${card.phrase}`.toLowerCase().includes(keyword);
+        });
+
+        els.listResults.innerHTML = "";
+
+        if (!items.length) {
+          els.listResults.innerHTML = '<div class="card empty-state">該当する表現がありません。</div>';
+          return;
+        }
+
+        items.forEach((card) => {
+          const wrap = document.createElement("div");
+          wrap.className = "card entry-card";
+
+          wrap.innerHTML = `
+            <div class="entry-top">
+              <div class="entry-main">
+                <div class="entry-jp">${escapeHtml(card.jp)}</div>
+              </div>
+            </div>
+            <div class="entry-actions">
+              <button class="tiny-btn list-answer-btn" data-card-id="${card.id}" aria-expanded="false">答えを見る</button>
+              <button class="tiny-btn list-audio-btn" data-card-id="${card.id}" aria-label="音声を再生">音声を再生</button>
+            </div>
+            <div class="muted-panel list-answer hidden" id="list-answer-${card.id}">${escapeHtml(card.en)}</div>
+          `;
+          els.listResults.appendChild(wrap);
+        });
+
+        Array.from(document.querySelectorAll(".list-answer-btn")).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const panel = document.getElementById(`list-answer-${btn.dataset.cardId}`);
+            const visible = !panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", visible);
+            btn.textContent = visible ? "答えを見る" : "答えを隠す";
+            btn.setAttribute("aria-expanded", String(!visible));
+          });
+        });
+
+        Array.from(document.querySelectorAll(".list-audio-btn")).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = cards.find((item) => item.id === btn.dataset.cardId);
+            playAudioForCard(card, "sentence");
+          });
+        });
+      }
+
+      function openScreen(name) {
+        if (name !== "study") {
+          clearRetryTimer();
+        }
+        state.screen = name;
+
+        Object.entries(els.screens).forEach(([key, screen]) => {
+          screen.classList.toggle("active", key === name);
+        });
+
+        els.navButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.screen === name);
+        });
+
+        if (name === "home") renderHome();
+        if (name === "list") renderList();
+      }
+
+      function startStudy(mode) {
+        buildStudyQueue(mode);
+        openScreen("study");
+        renderStudy();
+      }
+
+      function audioPath(fileName) {
+        const base = AUDIO_BASE_PATH.trim().replace(/\/+$/, "");
+        if (!fileName) return "";
+        return base ? `${base}/${fileName}` : fileName;
+      }
+
+      function playAudioForCard(card, target = "sentence") {
+        if (!card) return;
+
+        const fileName = target === "phrase" ? card.audioPhrase || card.audioSentence : card.audioSentence || card.audioPhrase;
+        const path = audioPath(fileName);
+        if (!path) {
+          alert("音声ファイル名が設定されていません。");
+          return;
+        }
+
+        state.audio.pause();
+        state.audio.currentTime = 0;
+        state.audio.src = path;
+        state.audio.play().catch(() => {
+          alert(`音声を再生できませんでした。\nファイルが存在するか確認してください。\n${path}`);
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      els.startWriting.addEventListener("click", () => startStudy("writing"));
+      els.startCloze.addEventListener("click", () => startStudy("cloze"));
+      els.checkAnswerBtn.addEventListener("click", showAnswer);
+      els.playAudioStudy.addEventListener("click", () => playAudioForCard(state.activeCard, "sentence"));
+
+      els.gradeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => nextAfterGrade(btn.dataset.grade));
+      });
+
+      els.navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => openScreen(btn.dataset.screen));
+      });
+
+      els.searchInput.addEventListener("input", (event) => {
+        state.searchText = event.target.value;
+        renderList();
+      });
+
+      els.answerInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+          event.preventDefault();
+          if (!state.studyAnswered) showAnswer();
+        }
+      });
+
+      renderHome();
+      renderList();
+    </script>
+  </body>
+</html>
