@@ -1,0 +1,12 @@
+idx	id	en	start	end
+1	sunny-because-shadows	audio_segments/095/en/01-sunny-because-shadows.mp3	0.421	5.200
+2	overcast-no-shadows	audio_segments/095/en/02-overcast-no-shadows.mp3	6.272	11.375
+3	middle-of-day-short-shadows	audio_segments/095/en/03-middle-of-day-short-shadows.mp3	12.490	16.835
+4	sunny-blue-sky	audio_segments/095/en/04-sunny-blue-sky.mp3	17.938	22.279
+5	winter-heavy-coats	audio_segments/095/en/05-winter-heavy-coats.mp3	23.428	29.150
+6	having-good-time-from-faces	audio_segments/095/en/06-having-good-time-from-faces.mp3	30.223	34.338
+7	big-park-tall-trees	audio_segments/095/en/07-big-park-tall-trees.mp3	35.459	40.051
+8	near-city-center-high-buildings	audio_segments/095/en/08-near-city-center-high-buildings.mp3	41.135	47.271
+9	after-office-hours-no-one	audio_segments/095/en/09-after-office-hours-no-one.mp3	48.393	53.420
+10	not-popular-restaurant-few-customers	audio_segments/095/en/10-not-popular-restaurant-few-customers.mp3	54.559	60.071
+11	store-not-open-dark-room	audio_segments/095/en/11-store-not-open-dark-room.mp3	61.118	67.289

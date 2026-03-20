@@ -1,0 +1,15 @@
+idx	id	jp	en	start	split	end
+1	long-straight-hair	audio_segments/085/jp/01-long-straight-hair.mp3	audio_segments/085/en/01-long-straight-hair.mp3	0.461	1.512	2.564
+2	shoulder-length-hair	audio_segments/085/jp/02-shoulder-length-hair.mp3	audio_segments/085/en/02-shoulder-length-hair.mp3	3.774	4.695	5.616
+3	blond-hair	audio_segments/085/jp/03-blond-hair.mp3	audio_segments/085/en/03-blond-hair.mp3	6.844	7.595	8.347
+4	gray-hair	audio_segments/085/jp/04-gray-hair.mp3	audio_segments/085/en/04-gray-hair.mp3	9.585	10.123	11.076
+5	curly-hair	audio_segments/085/jp/05-curly-hair.mp3	audio_segments/085/en/05-curly-hair.mp3	12.308	12.927	13.984
+6	hair-tied-up	audio_segments/085/jp/06-hair-tied-up.mp3	audio_segments/085/en/06-hair-tied-up.mp3	15.21	16.117	17.025
+7	ponytail	audio_segments/085/jp/07-ponytail.mp3	audio_segments/085/en/07-ponytail.mp3	18.257	18.956	19.654
+8	braid	audio_segments/085/jp/08-braid.mp3	audio_segments/085/en/08-braid.mp3	20.874	21.518	22.162
+9	hair-combed-back	audio_segments/085/jp/09-hair-combed-back.mp3	audio_segments/085/en/09-hair-combed-back.mp3	23.428	24.268	25.13
+10	crew-cut	audio_segments/085/jp/10-crew-cut.mp3	audio_segments/085/en/10-crew-cut.mp3	26.35	26.975	27.6
+11	long-sideburns	audio_segments/085/jp/11-long-sideburns.mp3	audio_segments/085/en/11-long-sideburns.mp3	28.843	29.895	30.946
+12	facial-hair	audio_segments/085/jp/12-facial-hair.mp3	audio_segments/085/en/12-facial-hair.mp3	32.176	33.173	34.169
+13	beard	audio_segments/085/jp/13-beard.mp3	audio_segments/085/en/13-beard.mp3	35.375	36.062	36.749
+14	mustache	audio_segments/085/jp/14-mustache.mp3	audio_segments/085/en/14-mustache.mp3	37.988	38.645	39.302

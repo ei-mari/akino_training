@@ -1,0 +1,8 @@
+.DS_Store
+
+# Exclude large source bundles not used by this app
+7023041_audio02 2/
+7023041_audio03/
+7023041_audio04/
+7023041_audio05/
+7023041_audio06/
